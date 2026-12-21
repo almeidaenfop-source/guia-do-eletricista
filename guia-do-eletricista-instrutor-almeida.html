@@ -103,6 +103,11 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 90px;color:var(--mut);font-s
 .edubtn:focus-visible,.backtop a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .backtop{text-align:right;margin:20px 0 0}
 .backtop a{display:inline-block;border:2px solid var(--line);border-radius:11px;padding:10px 16px;font-weight:800;color:var(--gold2);text-decoration:none;background:var(--bg2)}
+#backTopBtn{position:fixed;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:45;display:flex;align-items:center;gap:7px;min-height:58px;padding:12px 20px;border:2px solid var(--gold);border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;font-weight:900;font-size:1.05rem;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+#backTopBtn:active{transform:translateY(1px)}
+#backTopBtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#backTopBtn .arrow{font-size:1.35rem;line-height:1}
+#playerBar.show ~ #backTopBtn{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .situation{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
 .situation h3{font-size:1.35rem;margin-bottom:.4rem}
 .now{background:linear-gradient(180deg,#e0484f,#b01e26);color:#fff;border-radius:12px;padding:13px 16px;font-weight:900;font-size:1.12rem;margin:10px 0}
@@ -846,6 +851,8 @@ dl dd{margin:2px 0 0;color:var(--txt)}
   </div>
 </div>
 
+<button id="backTopBtn" type="button" aria-label="Voltar para o topo da página"><span class="arrow" aria-hidden="true">↑</span> Topo</button>
+
 <script>
 (function(){
   "use strict";
@@ -865,6 +872,12 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       document.getElementById('panel-'+t.getAttribute('data-tab')).classList.add('on');
       window.scrollTo({top:0,behavior:'smooth'});
     });
+  });
+  /* Botão flutuante: voltar para o topo */
+  var backTopBtn=document.getElementById('backTopBtn');
+  backTopBtn.addEventListener('click',function(){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   });
   /* Quicknav anchors stay in operational panel */
   /* Flow steps */
