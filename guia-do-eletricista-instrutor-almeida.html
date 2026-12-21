@@ -95,6 +95,14 @@ td strong{color:var(--gold2)}
 footer{max-width:980px;margin:0 auto;padding:0 16px 90px;color:var(--mut);font-size:.92rem}
 .quicknav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .quicknav a{flex:1 1 42%;text-align:center;background:var(--card);border:2px solid var(--gold);color:var(--gold2);border-radius:12px;padding:13px 10px;font-weight:900;text-decoration:none}
+.edunav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin-top:14px}
+.edubtn{display:flex;align-items:center;gap:12px;min-width:0;background:var(--bg2);border:2px solid var(--gold);border-radius:14px;padding:12px 14px;min-height:66px;text-decoration:none}
+.edubtn .n{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+.edubtn .t{font-weight:800;color:#fff;line-height:1.25;min-width:0;overflow-wrap:break-word}
+.edubtn:active{background:var(--card2)}
+.edubtn:focus-visible,.backtop a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.backtop{text-align:right;margin:20px 0 0}
+.backtop a{display:inline-block;border:2px solid var(--line);border-radius:11px;padding:10px 16px;font-weight:800;color:var(--gold2);text-decoration:none;background:var(--bg2)}
 .situation{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
 .situation h3{font-size:1.35rem;margin-bottom:.4rem}
 .now{background:linear-gradient(180deg,#e0484f,#b01e26);color:#fff;border-radius:12px;padding:13px 16px;font-weight:900;font-size:1.12rem;margin:10px 0}
@@ -164,6 +172,11 @@ dl dd{margin:2px 0 0;color:var(--txt)}
   .tblwrap td:first-child{font-size:1.12rem;padding-top:13px}
   .tblwrap td:first-child::before{display:none}
   .numgrid{grid-template-columns:1fr 1fr}
+  .edunav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .edubtn{padding:10px;gap:9px;min-height:70px}
+  .edubtn .n{width:32px;height:32px;font-size:1rem}
+  .edubtn .t{font-size:.96rem}
+  .edubtn.wide{grid-column:1/-1}
   figure img{border-radius:12px}
 }
 @media(max-width:380px){.numgrid{grid-template-columns:1fr}.tab{font-size:.75rem}}
@@ -538,7 +551,23 @@ dl dd{margin:2px 0 0;color:var(--txt)}
 
 <!-- ============ EDUCACIONAL ============ -->
 <div class="panel" id="panel-edu">
-  <section class="ch">
+  <section class="ch" id="edu-capitulos">
+    <p class="kicker">Aba educacional</p>
+    <h2>Capítulos</h2>
+    <p>Toque num capítulo para ir direto a ele, sem rolar o texto todo. No fim de cada capítulo há um botão para voltar aqui.</p>
+    <nav class="edunav" aria-label="Capítulos da aba educacional">
+      <a class="edubtn" href="#edu-cap1"><span class="n">1</span><span class="t">Unidades e medidas</span></a>
+      <a class="edubtn" href="#edu-cap2"><span class="n">2</span><span class="t">Fórmulas do dia a dia</span></a>
+      <a class="edubtn" href="#edu-cap3"><span class="n">3</span><span class="t">Bitola sem chute</span></a>
+      <a class="edubtn" href="#edu-cap4"><span class="n">4</span><span class="t">Proteções e quadro</span></a>
+      <a class="edubtn" href="#edu-cap5"><span class="n">5</span><span class="t">Motores e fator de potência</span></a>
+      <a class="edubtn" href="#edu-cap6"><span class="n">6</span><span class="t">Medição com segurança</span></a>
+      <a class="edubtn" href="#edu-cap7"><span class="n">7</span><span class="t">Normas do eletricista</span></a>
+      <a class="edubtn" href="#edu-cap8"><span class="n">8</span><span class="t">Iluminação e tomadas</span></a>
+      <a class="edubtn wide" href="#edu-teste"><span class="n">✓</span><span class="t">Teste rápido</span></a>
+    </nav>
+  </section>
+  <section class="ch" id="edu-cap1">
     <p class="kicker">Capítulo 1</p>
     <h2>Grandezas e unidades de medida</h2>
     <p>Tudo que o eletricista mede tem nome, símbolo e unidade. Dominar a tabela abaixo evita o erro clássico de confundir potência (W) com energia (kWh) e corrente (A) com tensão (V).</p>
@@ -566,9 +595,10 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       <tr><td data-label="Prefixo"><strong>giga</strong></td><td data-label="Símbolo">G</td><td data-label="Vale">1.000.000.000</td><td data-label="Exemplo">Consumo de cidade em GWh</td></tr>
     </table></div>
     <div class="note"><strong>Conversões rápidas:</strong> 1 cv = 735,5 W · 1 hp = 745,7 W · 1 kW ≈ 3.412 BTU/h · 1 caloria por segundo ≈ 4,186 W. Ar-condicionado de 12.000 BTU/h retira cerca de 3,5 kW de calor, mas consome bem menos que isso em energia elétrica.</div>
+    <p class="backtop"><a href="#edu-capitulos">↑ Voltar aos capítulos</a></p>
   </section>
 
-  <section class="ch">
+  <section class="ch" id="edu-cap2">
     <p class="kicker">Capítulo 2</p>
     <h2>As fórmulas do dia a dia</h2>
     <div class="formula">U = R × I<small>Lei de Ohm — tensão = resistência × corrente</small></div>
@@ -592,9 +622,10 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       <li><strong>Trifásico:</strong> três fases defasadas de 120°. Tensão de linha = √3 × tensão de fase (380 V ≈ √3 × 220 V; 220 V ≈ √3 × 127 V).</li>
       <li><strong>Neutro em trifásico equilibrado</strong> conduz quase nada; desequilíbrio e harmônicos de cargas eletrônicas fazem o neutro conduzir — e aquecer — de verdade.</li>
     </ul>
+    <p class="backtop"><a href="#edu-capitulos">↑ Voltar aos capítulos</a></p>
   </section>
 
-  <section class="ch">
+  <section class="ch" id="edu-cap3">
     <p class="kicker">Capítulo 3</p>
     <h2>Dimensionamento sem chute</h2>
     <p>A seção do condutor atende a <strong>seis critérios ao mesmo tempo</strong> e vale o maior resultado:</p>
@@ -633,9 +664,10 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       <li><strong>3 ou mais condutores:</strong> até 40%.</li>
       <li>Eletroduto lotado esquenta o feixe, dificulta a passagem e danifica a isolação na enfiação. Na dúvida, um número acima.</li>
     </ul>
+    <p class="backtop"><a href="#edu-capitulos">↑ Voltar aos capítulos</a></p>
   </section>
 
-  <section class="ch">
+  <section class="ch" id="edu-cap4">
     <p class="kicker">Capítulo 4</p>
     <h2>Proteções, aterramento e quadro</h2>
     <h3>Curvas do disjuntor</h3>
@@ -662,9 +694,10 @@ dl dd{margin:2px 0 0;color:var(--txt)}
         <li>Quadro sem identificação dos circuitos: a próxima manutenção começa no escuro, no sentido literal.</li>
       </ul>
     </div>
+    <p class="backtop"><a href="#edu-capitulos">↑ Voltar aos capítulos</a></p>
   </section>
 
-  <section class="ch">
+  <section class="ch" id="edu-cap5">
     <p class="kicker">Capítulo 5</p>
     <h2>Motores, partida e fator de potência</h2>
     <ul>
@@ -676,9 +709,10 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       <li><strong>Fator de potência baixo</strong> significa corrente maior para o mesmo trabalho: cabo mais grosso, perda maior e possível cobrança de reativo. Capacitor corrige — calculado, não “um de cada tamanho”.</li>
     </ul>
     <div class="note"><strong>Regra de bolso:</strong> motor trifásico de 1 cv em 380 V consome cerca de 1,5 A; em 220 V, cerca de 2,6 A. Serve para conferir ordem de grandeza, não para substituir a placa.</div>
+    <p class="backtop"><a href="#edu-capitulos">↑ Voltar aos capítulos</a></p>
   </section>
 
-  <section class="ch">
+  <section class="ch" id="edu-cap6">
     <p class="kicker">Capítulo 6</p>
     <h2>Medição com segurança</h2>
     <figure>
@@ -697,9 +731,10 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       <div class="do"><h3>Faça</h3><ul><li>Uma mão de cada vez em ponto energizado, sem apoiar o corpo em estrutura aterrada.</li><li>Retirar relógio, anel e corrente.</li><li>Anotar a leitura com unidade e ponto medido.</li></ul></div>
       <div class="dont"><h3>Não faça</h3><ul><li>Usar chave de teste neon como única prova de ausência de tensão.</li><li>Medir com ponta de prova improvisada ou fio desencapado.</li><li>Confiar na cor do condutor sem medir.</li></ul></div>
     </div>
+    <p class="backtop"><a href="#edu-capitulos">↑ Voltar aos capítulos</a></p>
   </section>
 
-  <section class="ch">
+  <section class="ch" id="edu-cap7">
     <p class="kicker">Capítulo 7</p>
     <h2>Normas que cercam o eletricista</h2>
     <p>Sem decorar número de item: saiba o que cada uma governa e onde procurar. As referências completas estão na última aba.</p>
@@ -717,9 +752,10 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       <tr><td data-label="Norma"><strong>NBR 5419</strong></td><td data-label="Governa">Proteção contra descargas atmosféricas</td><td data-label="Quando">Para-raios, DPS e equipotencialização contra surtos</td></tr>
     </table></div>
     <div class="note"><strong>Capacitação:</strong> trabalho com eletricidade exige profissional qualificado, habilitado ou capacitado e <strong>autorizado</strong> pela empresa, com treinamento específico e reciclagem periódica. Alta tensão e trabalho em proximidade pedem formação complementar. Sem autorização, não intervém — nem “só um minutinho”.</div>
+    <p class="backtop"><a href="#edu-capitulos">↑ Voltar aos capítulos</a></p>
   </section>
 
-  <section class="ch">
+  <section class="ch" id="edu-cap8">
     <p class="kicker">Capítulo 8</p>
     <h2>Iluminação e tomadas: números de projeto</h2>
     <ul>
@@ -730,9 +766,10 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       <li><strong>Interruptor</strong> secciona a fase, nunca o neutro. Three-way e four-way para comandar de dois ou mais pontos.</li>
       <li><strong>LED:</strong> compare lúmens e ângulo de abertura; driver de má qualidade gera harmônico e cintilação.</li>
     </ul>
+    <p class="backtop"><a href="#edu-capitulos">↑ Voltar aos capítulos</a></p>
   </section>
 
-  <section class="ch quiz">
+  <section class="ch quiz" id="edu-teste">
     <p class="kicker">Confira o que ficou</p>
     <h2>Teste rápido</h2>
     <div class="q"><p><strong>1.</strong> Chuveiro de 7.500 W em 220 V pede qual corrente aproximada?</p>
@@ -760,6 +797,7 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       <button class="opt" data-right="1">180 kWh</button>
       <button class="opt" data-right="0">6.000 kWh</button>
       <p class="fb">2 kW × 3 h × 30 dias = 180 kWh. Energia é potência vezes tempo.</p></div>
+    <p class="backtop"><a href="#edu-capitulos">↑ Voltar aos capítulos</a></p>
   </section>
 </div>
 
