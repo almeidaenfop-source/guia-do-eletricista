@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070b14">
 <link rel="icon" href="data:,">
 <title>Guia do Eletricista — Instrutor Almeida</title>
 <meta name="description" content="Guia de bolso do eletricista profissional: segurança, bitola de fio, calculadoras interativas, unidades, proteções, diagnóstico e audiobook.">
@@ -94,7 +95,21 @@ td.num{font-weight:900;color:#fff}
 td strong{color:var(--gold2)}
 footer{max-width:980px;margin:0 auto;padding:0 16px 90px;color:var(--mut);font-size:.92rem}
 .quicknav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
-.quicknav a{flex:1 1 42%;text-align:center;background:var(--card);border:2px solid var(--gold);color:var(--gold2);border-radius:12px;padding:13px 10px;font-weight:900;text-decoration:none}
+.quicknav a{flex:1 1 29%;text-align:center;background:var(--card);border:2px solid var(--gold);color:var(--gold2);border-radius:12px;padding:13px 10px;font-weight:900;text-decoration:none}
+.hero{margin:0 0 18px}
+.hero h1{color:var(--gold);font-size:clamp(1.9rem,6vw,2.6rem);margin-bottom:.4rem}
+.hero .sub{color:var(--mut);max-width:760px}
+.searchbox{background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid var(--gold);border-radius:var(--radius);padding:16px;margin:16px 0 0}
+.searchbox label{display:block;font-weight:900;color:var(--gold2);font-size:1.08rem;margin-bottom:8px}
+.searchbox input{width:100%;min-height:58px;border:2px solid var(--line);border-radius:12px;background:var(--bg2);color:#fff;font:inherit;font-size:1.08rem;padding:12px 14px}
+.searchbox input:focus{outline:3px solid var(--gold);outline-offset:1px}
+#searchResults{margin-top:10px}
+#searchResults:empty{margin-top:0}
+.searchresult{display:block;width:100%;text-align:left;background:var(--bg2);border:2px solid var(--line);color:var(--txt);border-radius:12px;padding:12px 14px;margin:8px 0;font-weight:800}
+.searchresult small{display:block;color:var(--mut);font-weight:700}
+.searchresult:focus-visible,.quicknav a:focus-visible,.tab:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.searchnone{color:var(--mut);margin:8px 0}
+.flash{outline:3px solid var(--gold2);outline-offset:3px}
 .edunav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin-top:14px}
 .edubtn{display:flex;align-items:center;gap:12px;min-width:0;background:var(--bg2);border:2px solid var(--gold);border-radius:14px;padding:12px 14px;min-height:66px;text-decoration:none}
 .edubtn .n{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
@@ -103,7 +118,8 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 90px;color:var(--mut);font-s
 .edubtn:focus-visible,.backtop a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .backtop{text-align:right;margin:20px 0 0}
 .backtop a{display:inline-block;border:2px solid var(--line);border-radius:11px;padding:10px 16px;font-weight:800;color:var(--gold2);text-decoration:none;background:var(--bg2)}
-#backTopBtn{position:fixed;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:45;display:flex;align-items:center;gap:7px;min-height:58px;padding:12px 20px;border:2px solid var(--gold);border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;font-weight:900;font-size:1.05rem;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+#backTopBtn{position:fixed;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:45;display:none;align-items:center;gap:7px;min-height:58px;padding:12px 20px;border:2px solid var(--gold);border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;font-weight:900;font-size:1.05rem;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+#backTopBtn.show{display:flex}
 #backTopBtn:active{transform:translateY(1px)}
 #backTopBtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #backTopBtn .arrow{font-size:1.35rem;line-height:1}
@@ -182,6 +198,7 @@ dl dd{margin:2px 0 0;color:var(--txt)}
   .edubtn .n{width:32px;height:32px;font-size:1rem}
   .edubtn .t{font-size:.96rem}
   .edubtn.wide{grid-column:1/-1}
+  .quicknav a{flex:1 1 42%}
   figure img{border-radius:12px}
 }
 @media(max-width:380px){.numgrid{grid-template-columns:1fr}.tab{font-size:.75rem}}
@@ -189,15 +206,6 @@ dl dd{margin:2px 0 0;color:var(--txt)}
 </style>
 </head>
 <body>
-<div id="splash">
-  <div class="emblem"><div class="inner">
-    <svg width="140" height="140" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 L88 20 V48 C88 72 72 86 50 94 C28 86 12 72 12 48 V20 Z" fill="#13264a"/><path d="M50 8 L88 20 V48 C88 72 72 86 50 94 C28 86 12 72 12 48 V20 Z" fill="none" stroke="#dcba7a" stroke-width="3"/><path d="M56 18 L34 54 H47 L42 82 L68 44 H54 Z" fill="#f0d49a"/></svg>
-  </div></div>
-  <h1>Guia do Eletricista</h1>
-  <p class="sub">Guia de bolso para o profissional que já atua: segurança, bitola de fio, disjuntor, queda de tensão, unidades e medidas, proteções e diagnóstico — com calculadoras interativas para tirar a dúvida na obra, sem chute.</p>
-  <p class="sub"><strong style="color:var(--gold2)">Instrutor Almeida</strong> · Série de guias profissionais</p>
-  <button class="btn" id="startBtn">Abrir o guia</button>
-</div>
 
 <header class="top"><div class="topin">
   <div class="brand">
@@ -215,14 +223,27 @@ dl dd{margin:2px 0 0;color:var(--txt)}
 <main>
 <!-- ============ OPERACIONAL ============ -->
 <div class="panel on" id="panel-op">
-  <div class="alert"><strong>Regra de ouro:</strong> todo circuito é energizado até você provar o contrário com instrumento testado. Este guia é consulta rápida para profissional capacitado e autorizado — <strong>não substitui</strong> treinamento, projeto, procedimento da empresa nem a norma vigente. Divergiu do procedimento local? Vale o procedimento, e a tarefa só começa com as medidas de prevenção adotadas.</div>
+  <section class="hero" aria-label="Início do guia">
+    <h1>Guia do Eletricista</h1>
+    <p class="sub">Guia de bolso para o profissional que já atua: segurança, bitola de fio, disjuntor, queda de tensão, unidades e medidas, proteções e diagnóstico — com calculadoras interativas para tirar a dúvida na obra, sem chute.</p>
+    <p class="sub"><strong style="color:var(--gold2)">Instrutor Almeida</strong> · Série de guias profissionais</p>
+    <div class="searchbox" role="search">
+      <label for="guiaSearch">Buscar no guia</label>
+      <input id="guiaSearch" type="search" placeholder="Ex.: bitola, DR, choque, queda de tensão" autocomplete="off">
+      <div id="searchResults" aria-live="polite"></div>
+    </div>
+  </section>
 
-  <nav class="quicknav">
+  <nav class="quicknav" aria-label="Acesso rápido">
     <a href="#op-desenergizar">Desenergizar</a>
     <a href="#op-bitola">Bitola e disjuntor</a>
     <a href="#op-cores">Cores dos condutores</a>
     <a href="#op-choque">Choque elétrico</a>
+    <a href="#calcDim" data-goto-tab="calc">Calculadoras</a>
+    <a href="#audiobook" data-goto-tab="ref">Audiobook</a>
   </nav>
+
+  <div class="alert"><strong>Regra de ouro:</strong> todo circuito é energizado até você provar o contrário com instrumento testado. Este guia é consulta rápida para profissional capacitado e autorizado — <strong>não substitui</strong> treinamento, projeto, procedimento da empresa nem a norma vigente. Divergiu do procedimento local? Vale o procedimento, e a tarefa só começa com as medidas de prevenção adotadas.</div>
 
   <section class="ch" id="op-desenergizar">
     <p class="kicker">Bater o olho e agir</p>
@@ -808,7 +829,7 @@ dl dd{margin:2px 0 0;color:var(--txt)}
 
 <!-- ============ OUVIR E REFERÊNCIAS ============ -->
 <div class="panel" id="panel-ref">
-  <section class="ch">
+  <section class="ch" id="audiobook">
     <p class="kicker">Audiobook</p>
     <h2>Ouça o guia por capítulos</h2>
     <p>Toque num capítulo para ouvir. O player fica fixo no rodapé enquanto você navega pelo guia.</p>
@@ -856,28 +877,114 @@ dl dd{margin:2px 0 0;color:var(--txt)}
 <script>
 (function(){
   "use strict";
-  /* Splash */
-  var splash=document.getElementById('splash');
-  document.getElementById('startBtn').addEventListener('click',function(){
-    splash.classList.add('gone');
-    setTimeout(function(){splash.style.display='none';},500);
-  });
   /* Tabs */
   var tabs=document.querySelectorAll('.tab');
+  function scrollBehavior(){
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  }
+  function activateTab(name){
+    tabs.forEach(function(x){
+      x.setAttribute('aria-selected',x.getAttribute('data-tab')===name?'true':'false');
+    });
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
+    var panel=document.getElementById('panel-'+name);
+    if(panel)panel.classList.add('on');
+  }
+  function goToElement(el){
+    if(!el)return;
+    var panel=el.closest('.panel');
+    if(panel)activateTab(panel.id.replace('panel-',''));
+    setTimeout(function(){
+      el.scrollIntoView({behavior:scrollBehavior(),block:'start'});
+      el.classList.add('flash');
+      setTimeout(function(){el.classList.remove('flash');},2500);
+    },60);
+  }
   tabs.forEach(function(t){
     t.addEventListener('click',function(){
-      tabs.forEach(function(x){x.setAttribute('aria-selected','false');});
-      t.setAttribute('aria-selected','true');
-      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
-      document.getElementById('panel-'+t.getAttribute('data-tab')).classList.add('on');
-      window.scrollTo({top:0,behavior:'smooth'});
+      activateTab(t.getAttribute('data-tab'));
+      window.scrollTo({top:0,behavior:scrollBehavior()});
     });
   });
-  /* Botão flutuante: voltar para o topo */
+  /* Acesso rápido para outra aba (calculadoras/audiobook) */
+  document.querySelectorAll('[data-goto-tab]').forEach(function(link){
+    link.addEventListener('click',function(ev){
+      var target=document.querySelector(link.getAttribute('href'));
+      if(!target)return;
+      ev.preventDefault();
+      goToElement(target);
+    });
+  });
+  /* Busca no guia: seções e calculadoras, sem acento */
+  var searchInput=document.getElementById('guiaSearch');
+  var searchResults=document.getElementById('searchResults');
+  function normalizeText(s){
+    return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  }
+  var tabLabels={op:'Operacional',calc:'Calculadoras',edu:'Educacional',ref:'Audiobook e referências'};
+  var searchIndex=[];
+  document.querySelectorAll('section.ch, .calc[id]').forEach(function(el){
+    var heading=el.querySelector('h2,h3');
+    if(!heading)return;
+    var panel=el.closest('.panel');
+    var tab=panel?panel.id.replace('panel-',''):'op';
+    searchIndex.push({
+      el:el,
+      title:heading.textContent.trim(),
+      tab:tab,
+      titleNorm:normalizeText(heading.textContent),
+      textNorm:normalizeText(el.textContent)
+    });
+  });
+  function runSearch(){
+    var query=normalizeText(searchInput.value).trim();
+    searchResults.innerHTML='';
+    if(query.length<2)return;
+    var terms=query.split(/\s+/);
+    var found=searchIndex.filter(function(item){
+      return terms.every(function(term){return item.textNorm.indexOf(term)!==-1;});
+    }).sort(function(a,b){
+      var as=terms.every(function(term){return a.titleNorm.indexOf(term)!==-1;})?0:1;
+      var bs=terms.every(function(term){return b.titleNorm.indexOf(term)!==-1;})?0:1;
+      return as-bs;
+    }).slice(0,8);
+    if(!found.length){
+      var none=document.createElement('p');
+      none.className='searchnone';
+      none.textContent='Nada encontrado para essa busca. Tente outra palavra, como bitola, DR ou choque.';
+      searchResults.appendChild(none);
+      return;
+    }
+    found.forEach(function(item){
+      var btn=document.createElement('button');
+      btn.type='button';
+      btn.className='searchresult';
+      btn.textContent=item.title;
+      var small=document.createElement('small');
+      small.textContent=tabLabels[item.tab]||'Guia';
+      btn.appendChild(small);
+      btn.addEventListener('click',function(){goToElement(item.el);});
+      searchResults.appendChild(btn);
+    });
+  }
+  if(searchInput){
+    searchInput.addEventListener('input',runSearch);
+    searchInput.addEventListener('keydown',function(ev){
+      if(ev.key==='Enter'){
+        var first=searchResults.querySelector('.searchresult');
+        if(first){ev.preventDefault();first.click();}
+      }
+    });
+  }
+  /* Botão flutuante: voltar para o topo (só depois de rolar) */
   var backTopBtn=document.getElementById('backTopBtn');
+  function toggleBackTop(){
+    backTopBtn.classList.toggle('show',window.scrollY>600);
+  }
+  window.addEventListener('scroll',toggleBackTop,{passive:true});
+  toggleBackTop();
   backTopBtn.addEventListener('click',function(){
-    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    window.scrollTo({top:0,behavior:scrollBehavior()});
   });
   /* Quicknav anchors stay in operational panel */
   /* Flow steps */
@@ -911,7 +1018,11 @@ dl dd{margin:2px 0 0;color:var(--txt)}
   });
   /* Decide accordions */
   document.querySelectorAll('.decide').forEach(function(d){
-    d.addEventListener('click',function(){d.classList.toggle('open');});
+    d.setAttribute('aria-expanded','false');
+    d.addEventListener('click',function(){
+      d.classList.toggle('open');
+      d.setAttribute('aria-expanded',d.classList.contains('open')?'true':'false');
+    });
   });
   /* Quiz */
   document.querySelectorAll('.quiz .q').forEach(function(q){
@@ -930,32 +1041,45 @@ dl dd{margin:2px 0 0;color:var(--txt)}
   var bar=document.getElementById('playerBar');
   var audio=document.getElementById('playerAudio');
   var ptitle=document.getElementById('playerTitle');
-  document.querySelectorAll('.chap').forEach(function(ch){
-    ch.addEventListener('click',function(){
-      document.querySelectorAll('.chap').forEach(function(c){
-        c.classList.remove('playing');
-        c.querySelector('.play').textContent='▶';
-      });
+  var currentChap=null;
+  function markChap(ch,playing){
+    document.querySelectorAll('.chap').forEach(function(c){
+      c.classList.remove('playing');
+      c.querySelector('.play').textContent='▶';
+    });
+    if(ch&&playing){
       ch.classList.add('playing');
       ch.querySelector('.play').textContent='♪';
+    }
+  }
+  document.querySelectorAll('.chap').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      if(currentChap===ch&&audio.src){
+        if(audio.paused){audio.play();markChap(ch,true);}
+        else{audio.pause();markChap(ch,false);}
+        return;
+      }
+      currentChap=ch;
+      markChap(ch,true);
       ptitle.textContent=ch.getAttribute('data-title');
       audio.src=ch.getAttribute('data-src');
       bar.classList.add('show');
       audio.play();
     });
   });
+  audio.addEventListener('pause',function(){markChap(currentChap,false);});
+  audio.addEventListener('play',function(){markChap(currentChap,true);});
   audio.addEventListener('ended',function(){
-    document.querySelectorAll('.chap').forEach(function(c){
-      c.classList.remove('playing');
-      c.querySelector('.play').textContent='▶';
-    });
+    currentChap=null;
+    markChap(null,false);
   });
 
   /* ===== Calculadoras ===== */
   function num(id){
     var el=document.getElementById(id);
     if(!el)return NaN;
-    var v=String(el.value).replace(/\s/g,'').replace(',','.');
+    var v=String(el.value).replace(/\s/g,'');
+    if(v.indexOf(',')!==-1)v=v.replace(/\./g,'').replace(',','.');
     return parseFloat(v);
   }
   function fmt(v,dec){
@@ -1076,7 +1200,7 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       +'<li>Custo por hora de uso: <strong>R$ '+fmt(P/1000*t,2)+'</strong>.</li></ul>');
   }
 
-  var AWG={'14':[2.08,'2,5 mm²'],'12':[3.31,'4 mm²'],'10':[5.26,'6 mm²'],'8':[8.37,'10 mm²'],'6':[13.3,'16 mm²'],'4':[21.2,'25 mm²'],'2':[33.6,'35 mm²'],'1/0':[53.5,'50 mm²'],'2/0':[67.4,'70 mm²'],'4/0':[107,'95 mm²']};
+  var AWG={'14':[2.08,'2,5 mm²'],'12':[3.31,'4 mm²'],'10':[5.26,'6 mm²'],'8':[8.37,'10 mm²'],'6':[13.3,'16 mm²'],'4':[21.2,'25 mm²'],'2':[33.6,'35 mm²'],'1/0':[53.5,'70 mm²'],'2/0':[67.4,'70 mm²'],'4/0':[107,'120 mm²']};
   function calcAwg(){
     var a=document.getElementById('aAwg').value;
     var info=AWG[a];
