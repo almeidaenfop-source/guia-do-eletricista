@@ -43,7 +43,7 @@ nav.tabs{display:flex;gap:6px;margin-top:7px;flex-wrap:nowrap}
 .tab{flex:1 1 0;min-width:0;border:2px solid var(--line);background:var(--card);color:var(--mut);border-radius:11px;padding:8px 4px;font-weight:800;font-size:.98rem;line-height:1.15;min-height:48px}
 .tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;border-color:var(--gold)}
 main{max-width:980px;margin:0 auto;padding:16px 16px 70px}
-section.ch[id]{scroll-margin-top:112px}
+section.ch[id],tr[id]{scroll-margin-top:112px}
 .panel{display:none}
 .panel.on{display:block}
 section.ch{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:0 0 20px}
@@ -109,6 +109,10 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 90px;color:var(--mut);font-s
 .searchresult small{display:block;color:var(--mut);font-weight:700}
 .searchresult:focus-visible,.quicknav a:focus-visible,.tab:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .searchnone{color:var(--mut);margin:8px 0}
+.servicechips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.servicechip{min-height:48px;border:2px solid var(--line);background:var(--bg2);color:var(--gold2);border-radius:999px;padding:8px 16px;font-weight:900}
+.servicechip:active{border-color:var(--gold)}
+.searchresult.service{border-color:var(--gold)}
 .flash{outline:3px solid var(--gold2);outline-offset:3px}
 .edunav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin-top:14px}
 .edubtn{display:flex;align-items:center;gap:12px;min-width:0;background:var(--bg2);border:2px solid var(--gold);border-radius:14px;padding:12px 14px;min-height:66px;text-decoration:none}
@@ -178,7 +182,7 @@ dl dd{margin:2px 0 0;color:var(--txt)}
   nav.tabs{margin-top:0}
   .tab{font-size:.8rem;letter-spacing:-.03em;padding:8px 1px;min-height:52px;white-space:nowrap}
   main{padding:12px 12px 90px}
-  section.ch[id]{scroll-margin-top:76px}
+  section.ch[id],tr[id]{scroll-margin-top:76px}
   section.ch{padding:20px 16px}
   h2{font-size:1.55rem}
   .do-dont{grid-template-columns:1fr}
@@ -228,8 +232,15 @@ dl dd{margin:2px 0 0;color:var(--txt)}
     <p class="sub">Guia de bolso para o profissional que já atua: segurança, bitola de fio, disjuntor, queda de tensão, unidades e medidas, proteções e diagnóstico — com calculadoras interativas para tirar a dúvida na obra, sem chute.</p>
     <p class="sub"><strong style="color:var(--gold2)">Instrutor Almeida</strong> · Série de guias profissionais</p>
     <div class="searchbox" role="search">
-      <label for="guiaSearch">Buscar no guia</label>
-      <input id="guiaSearch" type="search" placeholder="Ex.: bitola, DR, choque, queda de tensão" autocomplete="off">
+      <label for="guiaSearch">Buscar por serviço ou tema</label>
+      <input id="guiaSearch" type="search" placeholder="Ex.: chuveiro, tomada, ar-condicionado, iluminação, motor" autocomplete="off">
+      <div class="servicechips" aria-label="Buscar por serviço">
+        <button type="button" class="servicechip" data-service-query="chuveiro">Chuveiro</button>
+        <button type="button" class="servicechip" data-service-query="tomada">Tomada</button>
+        <button type="button" class="servicechip" data-service-query="ar-condicionado">Ar-condicionado</button>
+        <button type="button" class="servicechip" data-service-query="iluminação">Iluminação</button>
+        <button type="button" class="servicechip" data-service-query="motor">Motor</button>
+      </div>
       <div id="searchResults" aria-live="polite"></div>
     </div>
   </section>
@@ -288,17 +299,18 @@ dl dd{margin:2px 0 0;color:var(--txt)}
     <h2>Bitola, corrente e disjuntor</h2>
     <p>Cobre com isolação em PVC, condutores isolados em eletroduto embutido em alvenaria (método B1), 30 °C, um circuito por eletroduto. Fora dessas condições, corrija com os fatores da aba Educacional — ou use a calculadora de dimensionamento.</p>
     <div class="tblwrap"><table>
-      <tr><th>Seção</th><th>2 condutores carregados</th><th>3 condutores carregados</th><th>Disjuntor máximo (2 cond.)</th><th>Uso típico</th></tr>
-      <tr><td data-label="Seção"><strong>1,5 mm²</strong></td><td data-label="2 condutores">17,5 A</td><td data-label="3 condutores">15,5 A</td><td data-label="Disjuntor máximo">16 A</td><td data-label="Uso típico">Iluminação (mínimo do circuito)</td></tr>
-      <tr><td data-label="Seção"><strong>2,5 mm²</strong></td><td data-label="2 condutores">24 A</td><td data-label="3 condutores">21 A</td><td data-label="Disjuntor máximo">20 A</td><td data-label="Uso típico">Tomadas de uso geral (mínimo de força)</td></tr>
-      <tr><td data-label="Seção"><strong>4 mm²</strong></td><td data-label="2 condutores">32 A</td><td data-label="3 condutores">28 A</td><td data-label="Disjuntor máximo">32 A</td><td data-label="Uso típico">Torneira, forno, chuveiro menor em 220 V</td></tr>
-      <tr><td data-label="Seção"><strong>6 mm²</strong></td><td data-label="2 condutores">41 A</td><td data-label="3 condutores">36 A</td><td data-label="Disjuntor máximo">40 A</td><td data-label="Uso típico">Chuveiro 7.500 W em 220 V, ar-condicionado grande</td></tr>
-      <tr><td data-label="Seção"><strong>10 mm²</strong></td><td data-label="2 condutores">57 A</td><td data-label="3 condutores">50 A</td><td data-label="Disjuntor máximo">50 A</td><td data-label="Uso típico">Chuveiro em 127 V, ramal de entrada monofásico</td></tr>
-      <tr><td data-label="Seção"><strong>16 mm²</strong></td><td data-label="2 condutores">76 A</td><td data-label="3 condutores">68 A</td><td data-label="Disjuntor máximo">63 A</td><td data-label="Uso típico">Alimentador de quadro, entrada bifásica</td></tr>
-      <tr><td data-label="Seção"><strong>25 mm²</strong></td><td data-label="2 condutores">101 A</td><td data-label="3 condutores">89 A</td><td data-label="Disjuntor máximo">80 A</td><td data-label="Uso típico">Alimentador geral, entrada trifásica</td></tr>
-      <tr><td data-label="Seção"><strong>35 mm²</strong></td><td data-label="2 condutores">125 A</td><td data-label="3 condutores">110 A</td><td data-label="Disjuntor máximo">100 A</td><td data-label="Uso típico">Alimentadores de maior porte</td></tr>
-      <tr><td data-label="Seção"><strong>50 mm²</strong></td><td data-label="2 condutores">151 A</td><td data-label="3 condutores">134 A</td><td data-label="Disjuntor máximo">125 A</td><td data-label="Uso típico">Alimentadores industriais</td></tr>
+      <tr><th>Seção</th><th>2 condutores carregados</th><th>3 condutores carregados</th><th>Disjuntor sugerido (2 cond.)</th><th>Uso típico</th></tr>
+      <tr><td data-label="Seção"><strong>1,5 mm²</strong></td><td data-label="2 condutores">17,5 A</td><td data-label="3 condutores">15,5 A</td><td data-label="Disjuntor sugerido">16 A</td><td data-label="Uso típico">Iluminação (mínimo do circuito)</td></tr>
+      <tr><td data-label="Seção"><strong>2,5 mm²</strong></td><td data-label="2 condutores">24 A</td><td data-label="3 condutores">21 A</td><td data-label="Disjuntor sugerido">20 A</td><td data-label="Uso típico">Tomadas de uso geral (mínimo de força)</td></tr>
+      <tr><td data-label="Seção"><strong>4 mm²</strong></td><td data-label="2 condutores">32 A</td><td data-label="3 condutores">28 A</td><td data-label="Disjuntor sugerido">32 A</td><td data-label="Uso típico">Torneira, forno, chuveiro menor em 220 V</td></tr>
+      <tr><td data-label="Seção"><strong>6 mm²</strong></td><td data-label="2 condutores">41 A</td><td data-label="3 condutores">36 A</td><td data-label="Disjuntor sugerido">40 A</td><td data-label="Uso típico">Chuveiro 7.500 W em 220 V, ar-condicionado grande</td></tr>
+      <tr><td data-label="Seção"><strong>10 mm²</strong></td><td data-label="2 condutores">57 A</td><td data-label="3 condutores">50 A</td><td data-label="Disjuntor sugerido">50 A</td><td data-label="Uso típico">Chuveiro em 127 V, ramal de entrada monofásico</td></tr>
+      <tr><td data-label="Seção"><strong>16 mm²</strong></td><td data-label="2 condutores">76 A</td><td data-label="3 condutores">68 A</td><td data-label="Disjuntor sugerido">63 A</td><td data-label="Uso típico">Alimentador de quadro, entrada bifásica</td></tr>
+      <tr><td data-label="Seção"><strong>25 mm²</strong></td><td data-label="2 condutores">101 A</td><td data-label="3 condutores">89 A</td><td data-label="Disjuntor sugerido">80 A</td><td data-label="Uso típico">Alimentador geral, entrada trifásica</td></tr>
+      <tr><td data-label="Seção"><strong>35 mm²</strong></td><td data-label="2 condutores">125 A</td><td data-label="3 condutores">110 A</td><td data-label="Disjuntor sugerido">100 A</td><td data-label="Uso típico">Alimentadores de maior porte</td></tr>
+      <tr><td data-label="Seção"><strong>50 mm²</strong></td><td data-label="2 condutores">151 A</td><td data-label="3 condutores">134 A</td><td data-label="Disjuntor sugerido">125 A</td><td data-label="Uso típico">Alimentadores industriais</td></tr>
     </table></div>
+    <p class="mut"><strong>Disjuntor sugerido</strong> é a referência para aquela seção com 2 condutores carregados — não é ordem de usar sempre esse valor. Na prática, escolha o menor valor comercial que atenda I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub> já corrigida por temperatura e agrupamento: carga menor pede disjuntor menor.</p>
     <div class="formula">I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub><small>corrente da carga ≤ disjuntor ≤ capacidade do cabo corrigida — o disjuntor protege o cabo, não o aparelho</small></div>
     <div class="numgrid">
       <div class="num"><div class="v">1,5 mm²</div><div class="l">seção mínima — iluminação</div></div>
@@ -306,6 +318,21 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       <div class="num"><div class="v">4%</div><div class="l">queda de tensão máxima no circuito terminal</div></div>
       <div class="num"><div class="v">30 mA</div><div class="l">DR de alta sensibilidade — proteção de pessoas</div></div>
     </div>
+  </section>
+
+  <section class="ch" id="op-servicos">
+    <p class="kicker">Consulta rápida</p>
+    <h2>Tabela por serviço</h2>
+    <p>Ponto de partida para os serviços mais pedidos. Os exemplos seguem a mesma base da tabela anterior (cobre PVC, método B1, 30 °C, um circuito por eletroduto): temperatura, agrupamento e distância mudam o resultado — confira na calculadora antes de fechar cabo e disjuntor.</p>
+    <div class="tblwrap"><table>
+      <tr><th>Serviço</th><th>Ponto de partida</th><th>Cabo e circuito</th><th>Disjuntor sugerido</th><th>Ir para</th></tr>
+      <tr id="serv-chuveiro"><td data-label="Serviço"><strong>Chuveiro</strong></td><td data-label="Ponto de partida">Exemplo: 7.500 W em 220 V ≈ 34,1 A. O mesmo chuveiro em 127 V pede ≈ 59 A.</td><td data-label="Cabo e circuito">Circuito próprio (TUE), com DR de 30 mA. 6 mm² no exemplo em 220 V; 16 mm² em 127 V.</td><td data-label="Disjuntor sugerido">40 A em 220 V; 63 A em 127 V (exemplos acima)</td><td data-label="Ir para"><a href="#calcDim" data-goto-tab="calc" data-prefill="chuveiro">Calculadora de bitola</a></td></tr>
+      <tr id="serv-tomada"><td data-label="Serviço"><strong>Tomada</strong></td><td data-label="Ponto de partida">Uso geral (TUG): previsão de 100 VA por tomada; 600 VA para as três primeiras de cozinha/área de serviço. Carga fixa acima de 10 A é uso específico (TUE).</td><td data-label="Cabo e circuito">Mínimo de 2,5 mm² (circuito de força); TUE em circuito próprio, perto do ponto de uso.</td><td data-label="Disjuntor sugerido">Conforme a carga e a I<sub>z</sub> corrigida — 16 A ou 20 A na referência de 2,5 mm²</td><td data-label="Ir para"><a href="#calcDim" data-goto-tab="calc" data-prefill="tomada">Calculadora de bitola</a> · <a href="#edu-cap8" data-goto-tab="edu">Capítulo 8</a></td></tr>
+      <tr id="serv-ar"><td data-label="Serviço"><strong>Ar-condicionado</strong></td><td data-label="Ponto de partida">BTU/h é capacidade de refrigeração, não consumo: 12.000 BTU/h retira cerca de 3,5 kW de calor e consome bem menos. Quem manda é a corrente/potência da placa do aparelho.</td><td data-label="Cabo e circuito">Circuito próprio (TUE); mínimo de 2,5 mm², subindo a seção pela corrente da placa e pela queda de tensão.</td><td data-label="Disjuntor sugerido">Pela corrente da placa, dentro de I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub> — nunca só pelo BTU</td><td data-label="Ir para"><a href="#calcDim" data-goto-tab="calc" data-prefill="ar">Calculadora de bitola</a></td></tr>
+      <tr id="serv-iluminacao"><td data-label="Serviço"><strong>Iluminação</strong></td><td data-label="Ponto de partida">Previsão mínima residencial: 100 VA para os primeiros 6 m² do cômodo, mais 60 VA a cada 4 m² inteiros adicionais.</td><td data-label="Cabo e circuito">Mínimo de 1,5 mm²; interruptor secciona a fase, nunca o neutro.</td><td data-label="Disjuntor sugerido">Conforme a carga e a I<sub>z</sub> corrigida — 10 A ou 16 A na referência de 1,5 mm²</td><td data-label="Ir para"><a href="#calcDim" data-goto-tab="calc" data-prefill="iluminacao">Calculadora de bitola</a> · <a href="#edu-cap8" data-goto-tab="edu">Capítulo 8</a></td></tr>
+      <tr id="serv-motor"><td data-label="Serviço"><strong>Motor</strong></td><td data-label="Ponto de partida">A corrente da placa manda. Partida direta pode pedir de 6 a 8 vezes a corrente nominal por alguns segundos.</td><td data-label="Cabo e circuito">Alimentação dimensionada pela corrente nominal da placa, conferindo a queda de tensão na partida.</td><td data-label="Disjuntor sugerido">Curva D ou disjuntor-motor, com contator e relé térmico ajustado na corrente da placa</td><td data-label="Ir para"><a href="#calcMotor" data-goto-tab="calc">Calculadora de motor</a> · <a href="#edu-cap5" data-goto-tab="edu">Capítulo 5</a></td></tr>
+    </table></div>
+    <div class="note"><strong>Exemplo não é projeto:</strong> trocou a potência, a tensão ou a distância, o cabo e o disjuntor sugerido mudam junto. Some as cargas reais do circuito e rode a calculadora com temperatura e agrupamento do local.</div>
   </section>
 
   <section class="ch" id="op-cores">
@@ -922,8 +949,62 @@ dl dd{margin:2px 0 0;color:var(--txt)}
     return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   }
   var tabLabels={op:'Operacional',calc:'Calculadoras',edu:'Educacional',ref:'Audiobook e referências'};
+  /* Serviços: busca explícita leva à linha da tabela e à calculadora/seção certa */
+  var SERVICE_ROUTES=[
+    {keys:['chuveiro','ducha'],results:[
+      {title:'Chuveiro — tabela por serviço',tab:'op',target:'serv-chuveiro'},
+      {title:'Chuveiro — calculadora de bitola e disjuntor (exemplo 7.500 W em 220 V)',tab:'calc',target:'calcDim',prefill:'chuveiro'}]},
+    {keys:['tomada','tomadas','tug','tue'],results:[
+      {title:'Tomada — tabela por serviço',tab:'op',target:'serv-tomada'},
+      {title:'Tomada — calculadora de bitola e disjuntor',tab:'calc',target:'calcDim',prefill:'tomada'},
+      {title:'Iluminação e tomadas: números de projeto',tab:'edu',target:'edu-cap8'}]},
+    {keys:['ar-condicionado','ar condicionado','arcondicionado','split','btu'],results:[
+      {title:'Ar-condicionado — tabela por serviço',tab:'op',target:'serv-ar'},
+      {title:'Ar-condicionado — calculadora de bitola e disjuntor (pela placa)',tab:'calc',target:'calcDim',prefill:'ar'}]},
+    {keys:['iluminacao','lampada','luz','led'],results:[
+      {title:'Iluminação — tabela por serviço',tab:'op',target:'serv-iluminacao'},
+      {title:'Iluminação — calculadora de bitola e disjuntor',tab:'calc',target:'calcDim',prefill:'iluminacao'},
+      {title:'Iluminação e tomadas: números de projeto',tab:'edu',target:'edu-cap8'}]},
+    {keys:['motor','motores'],results:[
+      {title:'Motor — tabela por serviço',tab:'op',target:'serv-motor'},
+      {title:'Motor — calculadora de corrente do motor trifásico',tab:'calc',target:'calcMotor'},
+      {title:'Motores, partida e fator de potência',tab:'edu',target:'edu-cap5'}]}
+  ];
+  function findServiceRoutes(query){
+    var q=normalizeText(query).trim();
+    if(q.length<2)return [];
+    var out=[];
+    SERVICE_ROUTES.forEach(function(route){
+      var hit=route.keys.some(function(k){return q===k||q.indexOf(k)!==-1;});
+      if(hit)route.results.forEach(function(r){out.push(r);});
+    });
+    return out;
+  }
+  /* Pré-preenche só o que o serviço define; potência desconhecida fica em branco */
+  function applyServicePrefill(name){
+    var pot=document.getElementById('dPot'),ten=document.getElementById('dTen'),
+        fp=document.getElementById('dFp'),tipo=document.getElementById('dTipo'),
+        res=document.getElementById('resDim');
+    if(!pot)return;
+    if(res){res.innerHTML='';res.classList.remove('show');}
+    if(name==='chuveiro'){pot.value='7500';ten.value='220-1';fp.value='1';tipo.value='2.5';}
+    else if(name==='tomada'){pot.value='';pot.placeholder='ex.: soma das cargas do circuito (W)';tipo.value='2.5';}
+    else if(name==='ar'){pot.value='';pot.placeholder='ex.: potência elétrica da placa (W), não o BTU';tipo.value='2.5';}
+    else if(name==='iluminacao'){pot.value='';pot.placeholder='ex.: soma da iluminação do circuito (W)';tipo.value='1.5';}
+  }
+  document.querySelectorAll('[data-prefill]').forEach(function(link){
+    link.addEventListener('click',function(){applyServicePrefill(link.getAttribute('data-prefill'));});
+  });
+  document.querySelectorAll('[data-service-query]').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      if(!searchInput)return;
+      searchInput.value=chip.getAttribute('data-service-query');
+      runSearch();
+    });
+  });
   var searchIndex=[];
   document.querySelectorAll('section.ch, .calc[id]').forEach(function(el){
+    if(el.id==='op-servicos')return;
     var heading=el.querySelector('h2,h3');
     if(!heading)return;
     var panel=el.closest('.panel');
@@ -941,29 +1022,37 @@ dl dd{margin:2px 0 0;color:var(--txt)}
     searchResults.innerHTML='';
     if(query.length<2)return;
     var terms=query.split(/\s+/);
-    var found=searchIndex.filter(function(item){
-      return terms.every(function(term){return item.textNorm.indexOf(term)!==-1;});
+    var serviceFound=findServiceRoutes(query).map(function(r){
+      return {el:document.getElementById(r.target),title:r.title,tab:r.tab,prefill:r.prefill,service:true};
+    }).filter(function(item){return item.el;});
+    var serviceTargets=serviceFound.map(function(item){return item.el.id;});
+    var genericFound=searchIndex.filter(function(item){
+      return serviceTargets.indexOf(item.el.id)===-1&&terms.every(function(term){return item.textNorm.indexOf(term)!==-1;});
     }).sort(function(a,b){
       var as=terms.every(function(term){return a.titleNorm.indexOf(term)!==-1;})?0:1;
       var bs=terms.every(function(term){return b.titleNorm.indexOf(term)!==-1;})?0:1;
       return as-bs;
-    }).slice(0,8);
+    });
+    var found=serviceFound.concat(genericFound).slice(0,8);
     if(!found.length){
       var none=document.createElement('p');
       none.className='searchnone';
-      none.textContent='Nada encontrado para essa busca. Tente outra palavra, como bitola, DR ou choque.';
+      none.textContent='Nada encontrado para essa busca. Tente um serviço (chuveiro, tomada, ar-condicionado, iluminação, motor) ou outra palavra, como bitola, DR ou choque.';
       searchResults.appendChild(none);
       return;
     }
     found.forEach(function(item){
       var btn=document.createElement('button');
       btn.type='button';
-      btn.className='searchresult';
+      btn.className='searchresult'+(item.service?' service':'');
       btn.textContent=item.title;
       var small=document.createElement('small');
-      small.textContent=tabLabels[item.tab]||'Guia';
+      small.textContent=(item.service?'Serviço · ':'')+(tabLabels[item.tab]||'Guia');
       btn.appendChild(small);
-      btn.addEventListener('click',function(){goToElement(item.el);});
+      btn.addEventListener('click',function(){
+        if(item.prefill)applyServicePrefill(item.prefill);
+        goToElement(item.el);
+      });
       searchResults.appendChild(btn);
     });
   }
@@ -1141,7 +1230,7 @@ dl dd{margin:2px 0 0;color:var(--txt)}
       if(disj===null)idx++;
     }
     var q=quedaPct(Ib,U,L,adotada,tri);
-    var html='<div class="big">Cabo de '+fmt(adotada,adotada%1?1:0)+' mm² · disjuntor de '+(disj?disj+' A':'—')+'</div><ul>'
+    var html='<div class="big">Cabo de '+fmt(adotada,adotada%1?1:0)+' mm² · disjuntor sugerido de '+(disj?disj+' A':'—')+'</div><ul>'
       +'<li>Corrente da carga (I<sub>b</sub>): <strong>'+fmt(Ib,1)+' A</strong> em '+U+' V'+(tri?' trifásico':'')+'.</li>'
       +'<li>Seção pela capacidade de condução corrigida: <strong>'+fmt(secCorr,secCorr%1?1:0)+' mm²</strong>.</li>'
       +'<li>Seção pela queda de tensão (máx. 4% em '+fmt(L,0)+' m): <strong>'+fmt(secQueda,secQueda%1?1:0)+' mm²</strong>.</li>'
